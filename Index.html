@@ -2,184 +2,122 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050b12">
 <title>NEO STORE</title>
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#050b12;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px;
- background:#091522;
- border-bottom:1px solid #12364c;
-}
-.logo{
- font-size:27px;
- font-weight:bold;
- color:#20c7ff;
-}
-.logo span{color:white}
-main{padding:18px}
-.hero{
- padding:25px;
- border-radius:20px;
- background:linear-gradient(135deg,#123b55,#091522);
-}
-.hero h1{font-size:30px}
-.hero p{color:#a9c5d5}
-input{
- width:100%;
- padding:15px;
- margin:20px 0;
- border-radius:12px;
- border:1px solid #17435c;
- background:#101e2b;
- color:white;
- font-size:16px;
-}
-.tabs{
- display:flex;
- gap:9px;
- overflow:auto;
-}
-.tabs button{
- padding:11px 16px;
- border:1px solid #176080;
- border-radius:20px;
- background:#102638;
- color:#5bd5ff;
-}
+body{margin:0;background:#050b12;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#091522;border-bottom:1px solid #16415b}
+.logo{font-size:27px;font-weight:bold}
+.logo span{color:#20c7ff}
+main{padding:17px;max-width:750px;margin:auto}
+.hero{padding:25px;border-radius:20px;background:linear-gradient(135deg,#123b55,#091522)}
+.hero h1{font-size:29px}
+.hero p{color:#b4c9d6}
+input{width:100%;padding:15px;margin:18px 0;background:#101e2b;border:1px solid #176080;border-radius:12px;color:white;font-size:16px}
+.tabs{display:flex;gap:8px;overflow:auto}
+button{background:#102638;color:#63d7ff;border:1px solid #176080;border-radius:20px;padding:11px 15px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.card{background:#101c29;border:1px solid #18374b;padding:13px;border-radius:16px}
+.icon{font-size:34px}
+.card p{font-size:12px;color:#91a7b8;min-height:30px}
+.card a{display:block;text-decoration:none;text-align:center;background:#20c7ff;color:#00131d;padding:11px;border-radius:10px;font-weight:bold}
+.card h3{font-size:15px}
 h2{margin-top:27px}
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
-.card{
- background:#101c29;
- padding:14px;
- border:1px solid #18374b;
- border-radius:16px;
-}
-.icon{
- font-size:35px;
- background:#17364a;
- border-radius:13px;
- padding:10px;
- display:inline-block;
-}
-.card p{color:#91a7b8;font-size:13px}
-.download{
- display:block;
- background:#20c7ff;
- color:#00131d;
- padding:12px;
- text-align:center;
- text-decoration:none;
- border-radius:10px;
- font-weight:bold;
-}
-footer{
- text-align:center;
- color:#78909f;
- font-size:12px;
- padding:30px 15px;
-}
+footer{text-align:center;color:#91a7b8;padding:30px;font-size:12px}
 </style>
 </head>
 
 <body>
-
 <header>
- <div class="logo">NEO <span>STORE</span></div>
- <small>YOUR APPS. YOUR WORLD.</small>
+<div class="logo">NEO <span>STORE</span></div>
+<small>YOUR APPS. YOUR WORLD.</small>
 </header>
 
 <main>
-
 <section class="hero">
- <h1>Добро пожаловать!</h1>
- <p>Открывай новые приложения вместе с NEO STORE.</p>
+<h1>Добро пожаловать в NEO STORE!</h1>
+<p>Твой мир приложений в одном месте.</p>
 </section>
 
-<input id="search"
-placeholder="🔍 Поиск приложений..."
-oninput="searchApps()">
+<input id="search" placeholder="🔍 Поиск приложений..." oninput="render()">
 
 <div class="tabs">
- <button onclick="filterApps('all')">Все</button>
- <button onclick="filterApps('apps')">Приложения</button>
- <button onclick="filterApps('games')">Игры</button>
- <button onclick="filterApps('mods')">Моды</button>
+<button onclick="setCat('Все')">Все</button>
+<button onclick="setCat('Приложения')">Приложения</button>
+<button onclick="setCat('Игры')">Игры</button>
+<button onclick="setCat('Моды')">Моды</button>
+<button onclick="setCat('Избранное')">⭐ Избранное</button>
 </div>
 
 <h2>🔥 Каталог приложений</h2>
-
-<div class="grid" id="catalog">
-
-<div class="card" data-category="apps">
- <div class="icon">📱</div>
- <h3>Приложение 1</h3>
- <p>Описание приложения.</p>
- <a class="download" href="#">Подробнее</a>
-</div>
-
-<div class="card" data-category="games">
- <div class="icon">🎮</div>
- <h3>Игра 1</h3>
- <p>Описание игры.</p>
- <a class="download" href="#">Подробнее</a>
-</div>
-
-<div class="card" data-category="mods">
- <div class="icon">⚙️</div>
- <h3>Мод 1</h3>
- <p>Описание модификации.</p>
- <a class="download" href="#">Подробнее</a>
-</div>
-
-<div class="card" data-category="apps">
- <div class="icon">🚀</div>
- <h3>Приложение 2</h3>
- <p>Новое приложение.</p>
- <a class="download" href="#">Подробнее</a>
-</div>
-
-</div>
+<div class="grid" id="catalog"></div>
 
 </main>
 
 <footer>
- NEO STORE © 2026<br><br>
- Независимый каталог приложений.<br>
- Все права на приложения принадлежат их владельцам.
+NEO STORE © 2026<br><br>
+Независимый каталог приложений.<br>
+Все права принадлежат соответствующим правообладателям.
 </footer>
 
 <script>
-function filterApps(category){
- document.querySelectorAll('.card').forEach(card=>{
- card.style.display =
- category==='all' ||
- card.dataset.category===category
- ? 'block':'none';
- });
+const apps=[
+["Telegram","Общение и сообщения","Приложения","✈️","https://telegram.org/apps"],
+["WhatsApp","Общение с друзьями","Приложения","💬","https://www.whatsapp.com/download"],
+["Spotify","Музыка и подкасты","Приложения","🎵","https://www.spotify.com/download"],
+["Discord","Общение и сообщества","Приложения","🎮","https://discord.com/download"],
+["VLC","Медиаплеер","Приложения","▶️","https://www.videolan.org/vlc/"],
+["Firefox","Интернет-браузер","Приложения","🦊","https://www.mozilla.org/firefox/browsers/mobile/android/"],
+["Signal","Защищённые сообщения","Приложения","🔒","https://signal.org/download/"],
+["Shazam","Распознавание музыки","Приложения","🎧","https://www.shazam.com/apps"],
+["Pinterest","Идеи и вдохновение","Приложения","📌","https://www.pinterest.com"],
+["Snapseed","Редактор фотографий","Приложения","📷","https://snapseed.online/"]
+];
+
+let category="Все";
+let favorites=[];
+
+function setCat(c){
+category=c;
+render();
 }
 
-function searchApps(){
- let value=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.card').forEach(card=>{
- card.style.display =
- card.innerText.toLowerCase().includes(value)
- ? 'block':'none';
- });
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=apps.filter(a=>{
+let match=a[0].toLowerCase().includes(q);
+let cat=category==="Все"||a[2]===category;
+let fav=category!=="Избранное"||favorites.includes(a[0]);
+return match&&cat&&fav;
+});
+
+document.getElementById("catalog").innerHTML=list.map(a=>`
+<div class="card">
+<div class="icon">${a[3]}</div>
+<h3>${a[0]}</h3>
+<p>${a[1]}</p>
+<a href="${a[4]}" target="_blank" rel="noopener">Открыть источник</a>
+<br>
+<button onclick="favorite('${a[0]}')">
+${favorites.includes(a[0])?"★ В избранном":"☆ В избранное"}
+</button>
+</div>
+`).join("")||"<p>Ничего не найдено</p>";
 }
+
+function favorite(name){
+if(favorites.includes(name)){
+favorites=favorites.filter(x=>x!==name);
+}else{
+favorites.push(name);
+}
+render();
+}
+
+render();
 </script>
-
 </body>
 </html>
